@@ -1,7 +1,9 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>يا مال العز | شجرة العز</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>يا مال العز</title>
 <meta name="claude:search" content="منصة تفاعلية لحملة «يا مال العز» من وزارة التعليم. يكتب الزائر رسالة شكر لحماة الوطن فيظهر اسمه ورقة على شجرة العز ثم يعرض له وسام اعتزاز يلتقط له لقطة شاشة. ألوان كريمية وأخضر داكن وذهبي، بالعربية.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3eee3;--ink:#14403b;--gold:#b8963e}
@@ -44,6 +46,7 @@ html{scroll-behavior:smooth}body{font-family:Tajawal,system-ui,sans-serif;backgr
 <section id="join" class="px-4 pt-14 max-w-xl mx-auto"><h2 class="k font-bold text-3xl text-center mb-5">أضف ورقتك إلى شجرة العز</h2>
 <div class="bg-white/70 rounded-3xl shadow-lg p-5 space-y-4"><input id="name" class="inp" placeholder="اسمك (سيظهر على الورقة)" maxlength="30"><select id="role" class="inp"><option>طالبة</option><option>منسوبة تعليمية</option><option>ولي أمر</option><option>أخرى</option></select>
 <select id="kind" class="inp"><option>رسالة شكر</option><option>قصيدة</option></select><div><textarea id="body" class="inp h-32" placeholder="اكتب رسالة الشكر لحماة الوطن..." maxlength="280"></textarea><p id="len" class="text-xs">0/280</p></div>
+<div class="flex items-center gap-3"><button type="button" id="rec" class="chip">🎙️ سجّل رسالة صوتية (اختياري، 30 ثانية)</button><span id="rect" class="text-sm"></span></div><audio id="recp" controls class="w-full hidden"></audio>
 <p id="err" class="text-red-700 text-sm" role="alert"></p><button id="send" class="gold w-full py-4 text-lg">ازرع ورقتك في شجرة العز</button></div></section>
 <section class="px-5 pt-14 max-w-md mx-auto text-center"><p class="text-[#b8963e] font-bold">✹ لكل مشارك</p><h2 class="k font-bold text-3xl mt-1">وسام العز</h2><p class="mt-3 leading-8 text-[#3a4a46]">أجب عن أسئلة تحدّي العز لتنال وسام العز تقديرًا لمشاركتك.</p><a href="#quiz" class="gold inline-block px-7 py-3 mt-4">ابدأ التحدّي</a><button id="mybadge" class="block mx-auto mt-3 underline text-[#14403b] font-bold">اعرض وسامي</button></section>
 <section id="msgs" class="px-4 pt-14 max-w-3xl mx-auto"><p class="text-[#b8963e] font-bold">♥ رسائل الوفاء</p><h2 class="k font-bold text-3xl mb-4">من قلوبنا إلى جنودنا</h2>
@@ -71,14 +74,14 @@ const QZ=[['ما أصدق صور الانتماء إلى الوطن؟',['أن ي
 ['ما مفهوم المسؤولية الوطنية المشتركة؟',['أن يتحمّلها الجنود وحدهم','أن يشارك كل فرد في حماية الوطن وبنائه، كلٌّ في موقعه','أن تُترك للجهات الرسمية فقط'],1,'أمن الوطن ونهضته مسؤولية الجميع: الطالبة بجدّها، والمعلمة برسالتها، وولي الأمر بتربيته، والجندي بحمايته.'],
 ['كيف نعبّر عن وفائنا واعتزازنا بأبطال الوطن؟',['بالصمت وعدم المشاركة','بالانتقاد وتتبّع الأخطاء فقط','بالدعاء ورسائل الشكر وغرس حب الوطن في الأجيال'],2,'الوفاء كلمة صادقة وسلوك قويم، وبه نُورّث حب الوطن وتقدير حُماته للأجيال القادمة.']];const SCHOOL='متوسطة وثانوية الدرب الأولى';const BAD=/(غبي|حمار|كلب|تافه|http|www\.|[0-9٠-٩]{7,})/i,CH=[['الجميع',null],['الطالبات','طالبة'],['أولياء الأمور','ولي أمر'],['المنسوبات','منسوبة تعليمية']];
 const T=['شكرًا يا أبطال الوطن، أنتم فخرنا وعزّنا ودعواتنا لكم كل يوم.','نفخر بكم ونسأل الله أن يحفظكم ويسدد خطاكم.','أنتم عز الوطن وسياجه، جزاكم الله خيرًا.','دمتم فخرًا لنا ولهذه البلاد الغالية.'],N=['سارة','أ. هدى','أم ريان','لين','أ. نوف','ملاك','غلا','أبو سلطان','جوري','رهف'],R=['طالبة','منسوبة تعليمية','ولي أمر','طالبة','منسوبة تعليمية','طالبة','طالبة','ولي أمر','طالبة','طالبة'];
-const DEMO=Array.from({length:24},(_,i)=>({kind:i%9===4?'قصيدة':'رسالة',id:'d'+i,name:N[i%10],role:R[i%10],body:T[i%4],school:'',at:Date.now()-i*18e6}));
+const DEMO=Array.from({length:0},(_,i)=>({kind:i%9===4?'قصيدة':'رسالة',id:'d'+i,name:N[i%10],role:R[i%10],body:T[i%4],school:'',at:Date.now()-i*18e6}));
 let curNum=0,remote=[],local=[],db=null,seen=new Set(),filt=null,cur=null;try{local=JSON.parse(localStorage.getItem('alez2')||'[]')}catch{}
 const real=()=>{const m=new Map();[...remote,...local].forEach(x=>m.set(x.id,x));return[...m.values()].sort((a,b)=>b.at-a.at)};
 const list=()=>{const r=real();return r.length?r:DEMO};
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'الآن':m<60?'قبل '+m+' د':m<1440?'قبل '+Math.round(m/60)+' س':new Date(t).toLocaleDateString('ar-SA',{day:'numeric',month:'long'})};
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const close=()=>$('modal').classList.add('hidden');
-function openCard(m){const b=$('mbox');b.replaceChildren(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','text-lg leading-8',m.body),el('p','mt-4 font-bold k',m.name+' • '+m.role),el('p','text-xs text-gray-500',ago(m.at)));const c=el('button','mt-4 w-full gold py-2','إغلاق');c.onclick=close;b.append(c);$('modal').classList.remove('hidden')}
+function openCard(m){const b=$('mbox');b.replaceChildren(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','text-lg leading-8',m.body),el('p','mt-4 font-bold k',m.name+' • '+m.role),el('p','text-xs text-gray-500',ago(m.at)));if(m.audio&&db){const pb=el('button','chip mt-3','▶️ استمع للرسالة الصوتية');pb.onclick=async()=>{pb.textContent='...';try{const d=await db.collection('audio').doc(m.id).get(),a=el('audio','w-full mt-3');a.controls=true;a.src=d.data().data;pb.replaceWith(a);a.play()}catch{pb.textContent='تعذر التشغيل'}};b.append(pb)}const c=el('button','mt-4 w-full gold py-2','إغلاق');c.onclick=close;b.append(c);$('modal').classList.remove('hidden')}
 $('modal').onclick=e=>{if(e.target===$('modal'))close()};
 function render(){
  const L=list(),r=real(),n=r.length,o=[...L].reverse(),s=Math.max(.5,Math.min(1.05,1.25-L.length/110)),g=$('leaves');g.replaceChildren();
@@ -88,7 +91,7 @@ function render(){
   const e=document.createElementNS(NS,'path');e.setAttribute('d','M-30 0Q0-19 30 0Q0 19-30 0Z');e.setAttribute('fill',f);e.setAttribute('stroke','#14403b55');e.setAttribute('stroke-width','.8');e.setAttribute('class','leaf'+(seen.has(m.id)?'':' new'));e.style.animationDelay=Math.min(i,30)*40+'ms';
   const t=document.createElementNS(NS,'text');t.setAttribute('text-anchor','middle');t.setAttribute('y',4);t.setAttribute('font-size',11);t.setAttribute('font-weight',700);t.setAttribute('fill',tc);t.setAttribute('pointer-events','none');t.setAttribute('font-family','Tajawal');t.textContent=s>=.62?(m.name.length>11?m.name.slice(0,10)+'…':m.name):'';
   G.onclick=()=>openCard(m);G.style.cursor='pointer';const W=document.createElementNS(NS,'g');W.setAttribute('class','sw');W.style.animationDelay=(i%9)*-.6+'s';W.style.animationDuration=(3+(i%4)*.6)+'s';W.append(e,t);G.append(W);g.append(G);seen.add(m.id)});
- $('cnt').textContent=String(n).padStart(3,'0');$('note').textContent=n?'':'الأسماء الحالية على الشجرة تجريبية، وتختفي عند أول مشاركة حقيقية';
+ $('cnt').textContent=String(n).padStart(3,'0');$('note').textContent=n?'':'كن أول من يزرع ورقته في شجرة العز 🌿';
  const q=$('q').value.trim();$('poems').replaceChildren(...(L.filter(m=>m.kind==='قصيدة').map(m=>{const a=el('article','rounded-3xl overflow-hidden bg-[#fffdf8] shadow-md'),p=el('div','bg-[#14403b] text-[#f1ebdf] k text-lg leading-10 p-7 text-center whitespace-pre-line',m.body),f=el('div','p-4 text-sm');f.append(el('span','font-bold',m.name+' • '+m.role),el('span','mr-2 bg-[#e8e2d4] rounded-full px-3 py-1 text-xs','قصيدة'));a.append(p,f);return a}).concat([]).length?L.filter(m=>m.kind==='قصيدة').map(m=>{const a=el('article','rounded-3xl overflow-hidden bg-[#fffdf8] shadow-md'),p=el('div','bg-[#14403b] text-[#f1ebdf] k text-lg leading-10 p-7 text-center whitespace-pre-line',m.body),f=el('div','p-4 text-sm');f.append(el('span','font-bold',m.name+' • '+m.role),el('span','mr-2 bg-[#e8e2d4] rounded-full px-3 py-1 text-xs','قصيدة'));a.append(p,f);return a}):[el('p','text-[#3a4a46]','كن أول من يشارك بقصيدة وطنية.')]));$('gal').replaceChildren(...L.filter(m=>m.kind!=='قصيدة'&&(!filt||m.role===filt)&&(m.body+m.name).includes(q)).slice(0,60).map(m=>{const a=el('article','bg-[#fffdf8] rounded-3xl p-5 shadow-md');a.append(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','leading-8 mt-1',m.body),el('div','flex justify-between items-center mt-4 pt-3 border-t border-[#14403b15] text-sm'));const f=a.lastChild;f.append(el('span','font-bold',m.name+' • '+m.role),el('span','text-gray-500',ago(m.at)));return a}));
  $('chips').replaceChildren(...CH.map(([l,v])=>{const b=el('button','chip'+(filt===v?' on':''),l);b.onclick=()=>{filt=v;render()};return b}));
  }
@@ -98,6 +101,16 @@ function showBadge(m,num){cur=m;curNum=num;try{localStorage.setItem('alez_b',JSO
  for(let i=0;i<30;i++){const k=el('span','conf');k.style.cssText=`left:${i*3.4}%;background:${i%2?'#e8cf7a':'#bfd3cc'};animation-delay:${(i%7)*.15}s`;document.body.append(k);setTimeout(()=>k.remove(),3600)}}
 $('bclose').onclick=()=>{$('badge').classList.add('hidden');$('treesvg').scrollIntoView({block:'center'})};
 $('body').oninput=e=>$('len').textContent=e.target.value.length+'/280';$('q').oninput=render;
+let recB64=null,recMR=null,recTO=null;
+$('rec').onclick=async()=>{if(recMR&&recMR.state==='recording'){recMR.stop();return}
+ try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ch=[];
+ const mt=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+ recMR=new MediaRecorder(st,{mimeType:mt||undefined,audioBitsPerSecond:24000});
+ recMR.ondataavailable=e=>e.data.size&&ch.push(e.data);
+ recMR.onstop=()=>{clearInterval(recTO);st.getTracks().forEach(t=>t.stop());const b=new Blob(ch,{type:recMR.mimeType});const fr=new FileReader();fr.onload=()=>{recB64=fr.result;$('recp').src=recB64;$('recp').classList.remove('hidden');$('rec').textContent='🎙️ إعادة التسجيل';$('rect').textContent=''};fr.readAsDataURL(b)};
+ recB64=null;recMR.start();let t=0;$('rec').textContent='⏹️ إيقاف';$('rect').textContent='0s';
+ recTO=setInterval(()=>{t++;$('rect').textContent=t+'s';if(t>=30)recMR.stop()},1000);
+ }catch{$('rect').textContent='تعذر الوصول إلى الميكروفون.'}};
 $('send').onclick=async()=>{
  const body=$('body').value.trim(),name=$('name').value.trim(),err=$('err');err.textContent='';
  if(!name)return err.textContent='اكتب اسمك ليظهر على الورقة.';if(body.length<5)return err.textContent='اكتب رسالة لا تقل عن 5 أحرف.';
@@ -105,7 +118,7 @@ $('send').onclick=async()=>{
  if(Date.now()-(+localStorage.getItem('alez_t2')||0)<3e4)return err.textContent='انتظري قليلًا قبل إرسال رسالة أخرى.';
  const m={kind:$('kind').value==='قصيدة'?'قصيدة':'رسالة',id:crypto.randomUUID(),name,role:$('role').value,school:SCHOOL,body,at:Date.now()};
  try{localStorage.setItem('alez_t2',Date.now())}catch{}
- if(db){try{await db.collection('messages').doc(m.id).set(m)}catch{err.textContent='تعذر الإرسال، حاول مرة أخرى.';return}}else{local.push(m);try{localStorage.setItem('alez2',JSON.stringify(local))}catch{}}
+ if(db){try{if(recB64){await db.collection('audio').doc(m.id).set({data:recB64});m.audio=true}await db.collection('messages').doc(m.id).set(m);recB64=null;$('recp').classList.add('hidden');$('rec').textContent='🎙️ سجّل رسالة صوتية (اختياري، 30 ثانية)'}catch{err.textContent='تعذر الإرسال، حاول مرة أخرى.';return}}else{local.push(m);try{localStorage.setItem('alez2',JSON.stringify(local))}catch{}}
  $('body').value='';$('len').textContent='0/280';remote.some(x=>x.id===m.id)||local.some(x=>x.id===m.id)||local.push(m);render();thanks()};
 
 function stats(){const r=real(),c=k=>r.filter(m=>m.role===k).length,b=$('mbox'),g=el('div','grid grid-cols-2 gap-3');[['إجمالي الأوراق',r.length],['الطالبات',c('طالبة')],['المنسوبات',c('منسوبة تعليمية')],['أولياء الأمور',c('ولي أمر')]].forEach(([l,v])=>{const d=el('div','bg-[#14403b] text-white rounded-2xl p-4 text-center');d.append(el('div','k text-3xl font-bold text-[#e8cf7a]',v),el('div','text-sm',l));g.append(d)});const x=el('button','mt-4 w-full gold py-2','إغلاق');x.onclick=close;b.replaceChildren(el('h3','k font-bold text-2xl mb-3 text-center','إحصائيات شجرة العز'),g,x);$('modal').classList.remove('hidden')}
@@ -135,5 +148,8 @@ $('bshare').onclick=async()=>{try{const c=await png(cur.name,curNum),blob=await 
 quiz();
 $('mybadge').onclick=()=>{try{const b=JSON.parse(localStorage.getItem('alez_b')||'null');if(b)return showBadge(b.m,b.num)}catch{}location.hash='join'};
 render();
-(async()=>{try{const c=await claude.use('db');if(!c)return;db=c;c.collection('messages').onSnapshot(s=>{remote=s.docs.map(d=>d.data()).filter(x=>x&&x.body&&x.name&&x.at);render()},()=>{})}catch{}})();
+// ===== Firebase config: paste yours from Firebase console → Project settings → Your apps (Web) =====
+const FIREBASE_CONFIG={apiKey:"AIzaSyAgtd4ZZoxr7bdTle08LvRWOqG3FVUhH2o",authDomain:"amal-yamalalezz.firebaseapp.com",projectId:"amal-yamalalezz",storageBucket:"amal-yamalalezz.firebasestorage.app",messagingSenderId:"608401140158",appId:"1:608401140158:web:a290cf940650f2ee9031ef"};
+async function getDb(){if(FIREBASE_CONFIG.projectId&&window.firebase){firebase.initializeApp(FIREBASE_CONFIG);return firebase.firestore()}try{return await claude.use('db')}catch{return null}}
+(async()=>{try{const c=await getDb();if(!c)return;db=c;c.collection('messages').onSnapshot(s=>{remote=s.docs.map(d=>d.data()).filter(x=>x&&x.body&&x.name&&x.at);render()},()=>{})}catch{}})();
 </script></body></html>

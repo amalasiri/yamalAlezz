@@ -113,7 +113,7 @@ textarea.inp{resize:none;line-height:1.9}
 <p id="err" class="text-red-700 text-sm font-bold" role="alert"></p><button id="send" class="gold w-full py-4 text-lg"><svg viewBox="0 0 24 24" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C4 11 9 5 20 4c0 11-6 16-15 15z"/><path d="M5 19c3-5 6-8 10-10"/></svg> ازرع ورقتك في شجرة العز</button></div></section>
 <section class="px-4 pt-16 max-w-xl mx-auto"><div class="medal text-center text-white p-8 sm:p-10">
 <svg viewBox="0 0 64 64" class="w-16 h-16 mx-auto relative"><path d="M22 34 14 60l10-5 6 9 4-22zM42 34l8 26-10-5-6 9-4-22z" fill="#0e5a55"/><circle cx="32" cy="24" r="20" fill="#b8963e"/><circle cx="32" cy="24" r="15" fill="#14403b" stroke="#e8cf7a" stroke-width="1.5"/><path d="m32 14 2.9 6.300 6.900.8-5.100 4.700 1.400 6.800L32 29.200l-6.100 3.400 1.400-6.800-5.100-4.700 6.900-.8z" fill="#e8cf7a"/></svg>
-<p class="eyebrow c mt-4" style="color:#e8cf7a">لكل مشارك</p><h2 class="k font-bold text-3xl sm:text-4xl mt-1 text-white">وسام العز</h2><p class="mt-3 leading-8 text-white/80">أجب عن أسئلة تحدّي العز لتنال وسام العز تقديرًا لمشاركتك.</p><a href="#quiz" class="gold px-8 py-3.5 mt-5">ابدأ التحدّي</a><button id="mybadge" class="block mx-auto mt-4 font-bold text-[#e8cf7a] underline underline-offset-8 decoration-[#e8cf7a66]">اعرض وسامي</button></div></section>
+<p class="eyebrow c mt-4" style="color:#e8cf7a">لكل مشارك</p><h2 class="k font-bold text-3xl sm:text-4xl mt-1 text-white">وسام العز</h2><p class="mt-3 leading-8 text-white/80">أجب عن أسئلة تحدّي العز لتنال وسام العز تقديرًا لمشاركتك.</p><a href="#quiz" class="gold px-8 py-3.5 mt-5">ابدأ التحدّي</a><button id="mycert" class="block mx-auto mt-3 font-bold text-[#e8cf7a] underline underline-offset-8 decoration-[#e8cf7a66] hidden">اعرض شهادتي</button><button id="mybadge" class="block mx-auto mt-4 font-bold text-[#e8cf7a] underline underline-offset-8 decoration-[#e8cf7a66]">اعرض وسامي</button></div></section>
 <section id="msgs" class="px-4 pt-16 max-w-3xl mx-auto"><div class="flex items-end justify-between gap-3 flex-wrap"><div><p class="eyebrow">رسائل الوفاء</p><h2 class="k font-bold text-3xl sm:text-4xl mt-1 leading-[1.5]">من قلوبنا إلى جنودنا</h2></div><a href="#join" class="gold px-6 py-2.5">＋ اكتب رسالتك</a></div>
 <div class="relative mt-5"><svg viewBox="0 0 24 24" class="w-5 h-5 absolute right-4 top-1/2 -translate-y-1/2 text-[#14403b80]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.500-3.500"/></svg><input id="q" class="inp" style="padding-right:46px" placeholder="ابحث في الرسائل..."></div>
 <div id="chips" class="scr flex gap-2 mt-3 mb-5 -mx-4 px-4 pb-1"></div><div id="gal" class="grid gap-4 sm:grid-cols-2"></div></section>
@@ -129,8 +129,14 @@ textarea.inp{resize:none;line-height:1.9}
 <div class="absolute left-[-6px] right-[-6px] py-2 k font-bold text-[#14403b]" style="bottom:36px;background:linear-gradient(135deg,#e2c98a,#b8963e);box-shadow:0 6px 14px #0006">وسام العز</div></div>
 <p class="k font-extrabold text-2xl leading-[2.4rem] text-[#f3dc8a] mt-14 max-w-sm mx-auto" style="text-shadow:0 2px 8px #0008">وطنٌ نحميه بالوفاء، ونفخر به بالانتماء..<br>تحية عز واعتزاز لحماة الوطن</p><p id="bh" class="k font-bold text-2xl mt-6"></p><p class="mt-1 text-[#e8cf7a]">شكرًا لمشاركتك في حملة يا مال العز ✦</p><p id="bnum" class="mt-2 text-white/80"></p>
 <div class="mt-5 mx-auto max-w-sm rounded-2xl border border-[#e8cf7a88] p-4 text-sm leading-7">📸 التقطي لقطة شاشة لهذه الصفحة للاحتفاظ بوسامك.</div>
-<div class="mt-5 flex gap-3 justify-center flex-wrap"><button id="bdl" class="gold px-6 py-3">تنزيل الوسام</button><button id="bshare" class="gold px-6 py-3">مشاركة</button><button id="bclose" class="rounded-full border border-white/40 px-6 py-3">العودة إلى الشجرة</button></div>
+<div class="mt-5 flex gap-3 justify-center flex-wrap"><button id="bdl" class="gold px-6 py-3">تنزيل الوسام</button><button id="bshare" class="gold px-6 py-3">مشاركة</button><button id="bcert" class="gold px-6 py-3">🏅 شهادة الشكر</button><button id="bclose" class="rounded-full border border-white/40 px-6 py-3">العودة إلى الشجرة</button></div>
 <p class="text-xs text-white/50 mt-6">هذا الوسام تقدير من المدرسة وليس معتمدًا من الوزارة.</p></div>
+<div id="cert" class="hidden fixed inset-0 z-[65] overflow-auto bg-[#0b2623]/90 text-white text-center px-4 py-8" style="-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)"><div class="max-w-md mx-auto">
+<p class="eyebrow c" style="color:#e8cf7a">شكرًا لمشاركتك</p><h2 class="k font-bold text-3xl mt-1 text-white">شهادة الشكر</h2>
+<div class="mt-5 rounded-[18px] overflow-hidden bg-[#fbf7ee] shadow-2xl" style="aspect-ratio:1080/1528"><img id="cimg" alt="شهادة شكر وتقدير" class="w-full h-full object-contain"></div>
+<p class="text-xs text-white/60 mt-3">يمكنك الرجوع إلى شهادتك في أي وقت بالضغط على ورقتك في شجرة العز.</p>
+<div class="mt-5 flex gap-3 justify-center flex-wrap"><button id="cdl" class="gold px-6 py-3">⬇ تحميل الشهادة</button><button id="cshare" class="gold px-6 py-3">مشاركة</button></div>
+<div id="cextra" class="mt-3"></div><button id="cclose" class="ghost px-7 py-3 mt-3">إغلاق</button></div></div>
 <script>
 const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
 const COL={'طالبة':['#bcd6c3','#14403b'],'ولي أمر':['#e3c77a','#14403b'],'منسوبة تعليمية':['#1b5e57','#fff'],'أخرى':['#d8b45a','#14403b']};
@@ -147,7 +153,7 @@ const list=()=>real().concat(DEMO);
 const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'الآن':m<60?'قبل '+m+' د':m<1440?'قبل '+Math.round(m/60)+' س':new Date(t).toLocaleDateString('ar-SA',{day:'numeric',month:'long'})};
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 const close=()=>$('modal').classList.add('hidden');
-function openCard(m){const b=$('mbox');b.replaceChildren(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','text-lg leading-8',m.body),el('p','mt-4 font-bold k',m.name+' • '+m.role),el('p','text-xs text-gray-500',ago(m.at)));if(m.audio&&db){const pb=el('button','chip mt-3','▶️ استمع للرسالة الصوتية');pb.onclick=async()=>{pb.textContent='...';try{const d=await db.collection('audio').doc(m.id).get(),a=el('audio','w-full mt-3');a.controls=true;a.src=d.data().data;pb.replaceWith(a);a.play()}catch{pb.textContent='تعذر التشغيل'}};b.append(pb)}const c=el('button','mt-4 w-full gold py-2','إغلاق');c.onclick=close;b.append(c);$('modal').classList.remove('hidden')}
+function openCard(m){const b=$('mbox');b.replaceChildren(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','text-lg leading-8',m.body),el('p','mt-4 font-bold k',m.name+' • '+m.role),el('p','text-xs text-gray-500',ago(m.at)));if(m.audio&&db){const pb=el('button','chip mt-3','▶️ استمع للرسالة الصوتية');pb.onclick=async()=>{pb.textContent='...';try{const d=await db.collection('audio').doc(m.id).get(),a=el('audio','w-full mt-3');a.controls=true;a.src=d.data().data;pb.replaceWith(a);a.play()}catch{pb.textContent='تعذر التشغيل'}};b.append(pb)}const cb=el('button','mt-4 w-full gold py-3','🏅 معاينة شهادة الشكر');cb.onclick=()=>{close();showCert(certData(m))};const c=el('button','mt-2 w-full py-2 font-bold text-[#14403b]','إغلاق');c.onclick=close;b.append(cb,c);$('modal').classList.remove('hidden')}
 $('modal').onclick=e=>{if(e.target===$('modal'))close()};
 const ROLES=['طالبة','منسوبة تعليمية','ولي أمر','أخرى'],TC=['#14403b','#fff','#14403b','#14403b'];
 function svg(n,a){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);return e}
@@ -168,7 +174,7 @@ function render(){
   const S=svg('g',sd<0?{transform:'scale(-1 1)'}:{});S.append(svg('path',{d:'M-41 0Q-37-1.5-34 0',fill:'none',stroke:'#6b4a30','stroke-width':1.6,'stroke-linecap':'round'}),svg('path',{d:'M-35 0C-24-18 10-21 37 0C10 21-24 18-35 0Z',fill:`url(#lg${c})`,stroke:c===1?'#0c2f2b':'#14403b40','stroke-width':.8}),svg('path',{d:'M-27-3C-14-13 8-15 27-3',fill:'none',stroke:'#fff','stroke-opacity':c===1?.22:.55,'stroke-width':1.4,'stroke-linecap':'round'}));I.append(S,t);
   G.onclick=()=>openCard(m);G.style.cursor='pointer';const W=svg('g',{class:'sw'});W.style.transformOrigin=(sd>0?'0%':'100%')+' 50%';W.style.animationDelay=(i%9)*-.6+'s';W.style.animationDuration=(3+(i%4)*.6)+'s';W.append(I);G.append(W);g.append(G);seen.add(m.id)});
  $('cnt').textContent=String(n).padStart(3,'0');$('note').textContent=n?'':'كن أول من يزرع ورقته في شجرة العز 🌿';
- const q=$('q').value.trim();$('poems').replaceChildren(...(L.filter(m=>m.kind==='قصيدة').map(m=>{const a=el('article','card overflow-hidden'),p=el('div','bg-[#14403b] text-[#f5f0e6] k text-lg leading-10 p-7 text-center whitespace-pre-line',m.body),f=el('div','p-4 text-sm');f.append(el('span','font-bold',m.name+' • '+m.role),el('span','mr-2 bg-[#e8e2d4] rounded-full px-3 py-1 text-xs','قصيدة'));a.append(p,f);return a}).concat([]).length?L.filter(m=>m.kind==='قصيدة').map(m=>{const a=el('article','card overflow-hidden'),p=el('div','bg-[#14403b] text-[#f5f0e6] k text-lg leading-10 p-7 text-center whitespace-pre-line',m.body),f=el('div','p-4 text-sm');f.append(el('span','font-bold',m.name+' • '+m.role),el('span','mr-2 bg-[#e8e2d4] rounded-full px-3 py-1 text-xs','قصيدة'));a.append(p,f);return a}):[el('p','text-[#3a4a46]','كن أول من يشارك بقصيدة وطنية.')]));$('gal').replaceChildren(...L.filter(m=>m.kind!=='قصيدة'&&(!filt||m.role===filt)&&(m.body+m.name).includes(q)).slice(0,60).map(m=>{const a=el('article','card p-5');a.append(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','leading-8 mt-1',m.body),el('div','flex justify-between items-center mt-4 pt-3 border-t border-[#14403b15] text-sm'));const f=a.lastChild;f.append(el('span','font-bold',m.name+' • '+m.role),el('span','text-gray-500',ago(m.at)));if(m.audio){const pb=el('button','chip mt-3 text-sm','▶ استمع للرسالة الصوتية');pb.onclick=()=>openCard(m);a.append(pb)}return a}));
+ const q=$('q').value.trim();$('poems').replaceChildren(...(L.filter(m=>m.kind==='قصيدة').map(m=>{const a=el('article','card overflow-hidden'),p=el('div','bg-[#14403b] text-[#f5f0e6] k text-lg leading-10 p-7 text-center whitespace-pre-line',m.body),f=el('div','p-4 text-sm');f.append(el('span','font-bold',m.name+' • '+m.role),el('span','mr-2 bg-[#e8e2d4] rounded-full px-3 py-1 text-xs','قصيدة'));a.append(p,f);return a}).concat([]).length?L.filter(m=>m.kind==='قصيدة').map(m=>{const a=el('article','card overflow-hidden'),p=el('div','bg-[#14403b] text-[#f5f0e6] k text-lg leading-10 p-7 text-center whitespace-pre-line',m.body),f=el('div','p-4 text-sm');f.append(el('span','font-bold',m.name+' • '+m.role),el('span','mr-2 bg-[#e8e2d4] rounded-full px-3 py-1 text-xs','قصيدة'));a.append(p,f);return a}):[el('p','text-[#3a4a46]','كن أول من يشارك بقصيدة وطنية.')]));$('gal').replaceChildren(...L.filter(m=>m.kind!=='قصيدة'&&(!filt||m.role===filt)&&(m.body+m.name).includes(q)).slice(0,60).map(m=>{const a=el('article','card p-5');a.append(el('div','text-4xl text-[#b8963e] leading-none','”'),el('p','leading-8 mt-1',m.body),el('div','flex justify-between items-center mt-4 pt-3 border-t border-[#14403b15] text-sm'));const f=a.lastChild;f.append(el('span','font-bold',m.name+' • '+m.role),el('span','text-gray-500',ago(m.at)));const bt=el('div','flex gap-2 flex-wrap mt-3');if(m.audio){const pb=el('button','chip text-sm','▶ استمع');pb.onclick=()=>openCard(m);bt.append(pb)}const cb=el('button','chip text-sm','🏅 الشهادة');cb.onclick=()=>showCert(certData(m));bt.append(cb);a.append(bt);return a}));
  if(!$('gal').children.length)$('gal').append(el('p','mute','لا توجد رسائل بعد.. كن أول من يكتب.'));
  $('chips').replaceChildren(...CH.map(([l,v])=>{const b=el('button','chip'+(filt===v?' on':''),l);b.onclick=()=>{filt=v;render()};return b}));
  }
@@ -176,6 +182,7 @@ function showBadge(m,num){cur=m;curNum=num;try{localStorage.setItem('alez_b',JSO
  $('bn').textContent=m.name;$('bn').style.fontSize=m.name.length>14?'1.25rem':'';$('bs').textContent=SCHOOL;$('bd').textContent=new Date().toLocaleDateString('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'});
  $('bh').textContent='مبروك يا '+m.name+'! وسام العز لك';$('bnum').textContent='نتيجتك في تحدّي العز: '+num+' من 5';$('badge').classList.remove('hidden');$('badge').scrollTop=0;
  for(let i=0;i<30;i++){const k=el('span','conf');k.style.cssText=`left:${i*3.4}%;background:${i%2?'#e8cf7a':'#bfd3cc'};animation-delay:${(i%7)*.15}s`;document.body.append(k);setTimeout(()=>k.remove(),3600)}}
+$('bcert').onclick=()=>showCert({name:cur.name,role:'',kind:'تحدي',at:Date.now()},true);
 $('bclose').onclick=()=>{$('badge').classList.add('hidden');$('treesvg').scrollIntoView({block:'center'})};
 $('body').oninput=e=>$('len').textContent=e.target.value.length+'/280';$('q').oninput=render;
 let recB64=null,recMR=null,recTO=null;
@@ -196,7 +203,7 @@ $('send').onclick=async()=>{
  const m={kind:$('kind').value==='قصيدة'?'قصيدة':'رسالة',id:crypto.randomUUID(),name,role:$('role').value,school:SCHOOL,body,at:Date.now()};
  try{localStorage.setItem('alez_t2',Date.now())}catch{}
  if(db){try{if(recB64){await db.collection('audio').doc(m.id).set({data:recB64});m.audio=true}await db.collection('messages').doc(m.id).set(m);recB64=null;$('recp').classList.add('hidden');$('rec').textContent='🎙️ سجّل رسالة صوتية'}catch{err.textContent='تعذر الإرسال، حاول مرة أخرى.';return}}else{local.push(m);try{localStorage.setItem('alez2',JSON.stringify(local))}catch{}}
- $('body').value='';$('len').textContent='0/280';remote.some(x=>x.id===m.id)||local.some(x=>x.id===m.id)||local.push(m);render();thanks()};
+ $('body').value='';$('len').textContent='0/280';remote.some(x=>x.id===m.id)||local.some(x=>x.id===m.id)||local.push(m);render();showCert(certData(m),true)};
 
 function stats(){const r=real(),c=k=>r.filter(m=>m.role===k).length,b=$('mbox'),g=el('div','grid grid-cols-2 gap-3');[['إجمالي الأوراق',r.length],['الطالبات',c('طالبة')],['المنسوبات',c('منسوبة تعليمية')],['أولياء الأمور',c('ولي أمر')]].forEach(([l,v])=>{const d=el('div','bg-[#14403b] text-white rounded-2xl p-4 text-center');d.append(el('div','k text-3xl font-bold text-[#e8cf7a]',v),el('div','text-sm',l));g.append(d)});const x=el('button','mt-4 w-full gold py-2','إغلاق');x.onclick=close;b.replaceChildren(el('h3','k font-bold text-2xl mb-3 text-center','إحصائيات شجرة العز'),g,x);$('modal').classList.remove('hidden')}
 $('sbtn').onclick=stats;
@@ -223,6 +230,59 @@ async function png(name,score){await document.fonts.load('700 60px Tajawal');awa
 $('bdl').onclick=async()=>{const c=await png(cur.name,curNum),blob=await new Promise(r=>c.toBlob(r));try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'wisam-alez.png',data:blob})}catch{const im=el('img','w-full rounded-2xl mt-3');im.src=c.toDataURL('image/png');const x=el('button','mt-3 w-full gold py-2','إغلاق');x.onclick=close;$('mbox').replaceChildren(el('p','font-bold text-center','اضغط مطولًا على الصورة واختر «حفظ الصورة»'),im,x);$('modal').classList.remove('hidden')}};
 $('bshare').onclick=async()=>{try{const c=await png(cur.name,curNum),blob=await new Promise(r=>c.toBlob(r)),f=new File([blob],'wisam-alez.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:'نلتُ وسام العز في حملة «يا مال العز»'});else await navigator.share({text:'نلتُ وسام العز في حملة «يا مال العز»',url:location.href})}catch{}};
 quiz();
+
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(a,b,c,d){this.rect(a,b,c,d)};
+let curCert=null;
+const CLOSE_NATION='دام عزّك يا وطن.. وحفظ الله حماته الأبطال';
+function certReason(m){if(m.kind==='تحدي')return 'بإكمال «تحدّي العز» لحماة الوطن';return (m.kind==='قصيدة'?'بقصيدة وطنية':'برسالة شكر')+(m.audio?' وتسجيل صوتي':'')+' لحماة الوطن'}
+async function certPng(m){await document.fonts.load('700 60px Tajawal');await document.fonts.load("700 60px 'Reem Kufi'");await document.fonts.load('500 40px Tajawal');
+ const W=1080,H=1528,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),INK='#14403b',G='#b8963e';
+ const bg=x.createRadialGradient(W/2,H*.38,80,W/2,H*.45,900);bg.addColorStop(0,'#fffdf7');bg.addColorStop(1,'#f3ecdc');x.fillStyle=bg;x.fillRect(0,0,W,H);
+ // faint watermark leaves
+ x.save();x.globalAlpha=.06;x.fillStyle=INK;for(let i=0;i<14;i++){const a=i/14*Math.PI*2;x.save();x.translate(W/2+Math.cos(a)*300,H*.5+Math.sin(a)*300);x.rotate(a+Math.PI/2);x.beginPath();x.moveTo(0,-34);x.bezierCurveTo(26,-14,26,14,0,34);x.bezierCurveTo(-26,14,-26,-14,0,-34);x.fill();x.restore()}x.restore();
+ // frame
+ x.fillStyle=INK;x.fillRect(0,0,W,26);x.fillRect(0,H-26,W,26);x.fillRect(0,0,26,H);x.fillRect(W-26,0,26,H);
+ const gg=x.createLinearGradient(0,0,W,H);gg.addColorStop(0,'#e8cf7a');gg.addColorStop(.5,G);gg.addColorStop(1,'#d9bb6c');
+ x.strokeStyle=gg;x.lineWidth=5;x.strokeRect(48,48,W-96,H-96);x.lineWidth=1.5;x.strokeRect(62,62,W-124,H-124);
+ // corner ornaments
+ [[62,62,1,1],[W-62,62,-1,1],[62,H-62,1,-1],[W-62,H-62,-1,-1]].forEach(([cx,cy,sx,sy])=>{x.save();x.translate(cx,cy);x.scale(sx,sy);x.fillStyle=gg;x.beginPath();x.moveTo(0,0);x.lineTo(70,0);x.quadraticCurveTo(20,20,0,70);x.closePath();x.fill();x.fillStyle=INK;x.beginPath();x.arc(22,22,7,0,7);x.fill();x.restore()});
+ // logos
+ const ld=async src=>{const im=new Image();im.src=src;await im.decode();return im},hl=document.querySelectorAll('header img'),L1=await ld(hl[0].src),L2=await ld(hl[1].src);
+ const h1=130,w1=h1*L1.width/L1.height;x.drawImage(L1,W-110-w1,105,w1,h1);x.save();x.globalCompositeOperation='multiply';const h2=118,w2=h2*L2.width/L2.height;x.drawImage(L2,110,111,w2,h2);x.restore();
+ x.direction='rtl';x.textAlign='center';
+ // title
+ x.fillStyle=INK;x.font="700 96px 'Reem Kufi',Tajawal";x.fillText('شهادة شكر وتقدير',W/2,400);
+ const orn=(y,w)=>{x.strokeStyle=G;x.lineWidth=2;x.beginPath();x.moveTo(W/2-w,y);x.lineTo(W/2-22,y);x.moveTo(W/2+22,y);x.lineTo(W/2+w,y);x.stroke();x.fillStyle=G;x.save();x.translate(W/2,y);x.rotate(Math.PI/4);x.fillRect(-8,-8,16,16);x.restore()};orn(450,170);
+ x.fillStyle='#3a4a46';x.font='500 40px Tajawal';x.fillText('تتقدّم إدارة '+SCHOOL,W/2,545,900);x.fillText('بخالص الشكر وعظيم التقدير إلى',W/2,605,900);
+ // name
+ let fs=112;x.font=`700 ${fs}px 'Reem Kufi',Tajawal`;while(x.measureText(m.name).width>820&&fs>60){fs-=6;x.font=`700 ${fs}px 'Reem Kufi',Tajawal`}
+ const ng=x.createLinearGradient(0,640,0,760);ng.addColorStop(0,'#c9a44c');ng.addColorStop(1,'#8f6f22');x.fillStyle=ng;x.fillText(m.name,W/2,740);
+ const nw=Math.min(760,x.measureText(m.name).width+120);x.strokeStyle='#b8963e88';x.lineWidth=2;x.beginPath();x.moveTo(W/2-nw/2,778);x.lineTo(W/2+nw/2,778);x.stroke();
+ let y=835;if(m.role){x.fillStyle='#5b6a65';x.font='700 36px Tajawal';x.fillText(m.role,W/2,y);y+=20}
+ x.fillStyle=INK;x.font='500 42px Tajawal';x.fillText('تقديرًا لمشاركتكم المتميّزة في حملة «يا مال العز»',W/2,y+70,900);x.font='700 42px Tajawal';x.fillText(certReason(m),W/2,y+132,900);
+ // national closing banner
+ const by=1060,bh=170;x.fillStyle=INK;x.beginPath();x.roundRect(120,by,W-240,bh,28);x.fill();x.strokeStyle='#e8cf7a66';x.lineWidth=1.5;x.beginPath();x.roundRect(132,by+12,W-264,bh-24,20);x.stroke();
+ x.fillStyle='#f3dc8a';x.font="700 54px 'Reem Kufi',Tajawal";x.fillText(CLOSE_NATION,W/2,by+80,780);x.fillStyle='#ffffffcc';x.font='500 32px Tajawal';x.fillText('وطنٌ نحميه بالوفاء، ونفخر به بالانتماء',W/2,by+135,780);
+ // seal
+ const sx=W/2,sy=1345;x.fillStyle=gg;x.beginPath();for(let i=0;i<64;i++){const rr=i%2?66:74,a=i*Math.PI/32;x[i?'lineTo':'moveTo'](sx+rr*Math.cos(a),sy+rr*Math.sin(a))}x.fill();x.fillStyle=INK;x.beginPath();x.arc(sx,sy,56,0,7);x.fill();x.strokeStyle='#e8cf7a';x.lineWidth=2;x.beginPath();x.arc(sx,sy,48,0,7);x.stroke();
+ x.fillStyle='#e8cf7a';x.beginPath();for(let i=0;i<10;i++){const rr=i%2?11:26,a=-Math.PI/2+i*Math.PI/5;x[i?'lineTo':'moveTo'](sx+rr*Math.cos(a),sy-6+rr*Math.sin(a))}x.fill();x.font="700 17px 'Reem Kufi',Tajawal";x.fillText('يا مال العز',sx,sy+38);
+ // date & signature
+ x.fillStyle='#5b6a65';x.font='500 30px Tajawal';x.fillText('التاريخ',W-270,1320);x.fillText('مديرة المدرسة',270,1320);
+ x.fillStyle=INK;x.font='700 34px Tajawal';x.fillText(new Date(m.at||Date.now()).toLocaleDateString('ar-SA-u-ca-islamic',{day:'numeric',month:'long',year:'numeric'}),W-270,1372,300);x.fillText('إيمان الشعبي',270,1372,300);
+ x.strokeStyle='#14403b33';x.lineWidth=1.5;x.beginPath();x.moveTo(W-400,1392);x.lineTo(W-140,1392);x.moveTo(140,1392);x.lineTo(400,1392);x.stroke();
+ x.fillStyle='#8a958f';x.font='500 22px Tajawal';x.fillText('هذه الشهادة تقدير من المدرسة وليست معتمدة من الوزارة',W/2,1452,900);
+ return c}
+async function showCert(m,fresh){curCert=m;$('cimg').removeAttribute('src');$('cert').classList.remove('hidden');$('cert').scrollTop=0;
+ const ex=$('cextra');ex.replaceChildren();if(fresh&&m.kind!=='تحدي'){const a=el('a','font-bold text-[#e8cf7a] underline underline-offset-8','أكمل تحدّي العز لتنال وسام العز ←');a.href='#quiz';a.onclick=()=>$('cert').classList.add('hidden');ex.append(a)}
+ if(fresh)for(let i=0;i<30;i++){const k=el('span','conf');k.style.cssText=`left:${i*3.4}%;background:${i%2?'#e8cf7a':'#bfd3cc'};animation-delay:${(i%7)*.15}s`;document.body.append(k);setTimeout(()=>k.remove(),3600)}
+ try{localStorage.setItem('alez_c',JSON.stringify(m))}catch{}
+ const c=await certPng(m);if(curCert===m)$('cimg').src=c.toDataURL('image/png')}
+async function saveImg(c,fn){const blob=await new Promise(r=>c.toBlob(r));try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:fn,data:blob});return}catch{}const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+const certData=m=>({name:m.name,role:m.role||'',kind:m.kind,audio:!!m.audio,at:m.at});
+$('cdl').onclick=async()=>{if(curCert)saveImg(await certPng(curCert),'shahadat-shukr.png')};
+$('cshare').onclick=async()=>{try{const c=await certPng(curCert),blob=await new Promise(r=>c.toBlob(r)),f=new File([blob],'shahadat-shukr.png',{type:'image/png'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],text:'شهادة شكر من حملة «يا مال العز»'});else await navigator.share({text:'شاركت في حملة «يا مال العز»',url:location.href})}catch{}};
+$('cclose').onclick=()=>$('cert').classList.add('hidden');
+try{if(localStorage.getItem('alez_c'))$('mycert').classList.remove('hidden')}catch{}$('mycert').onclick=()=>{try{showCert(JSON.parse(localStorage.getItem('alez_c')))}catch{}};
 $('mybadge').onclick=()=>{try{const b=JSON.parse(localStorage.getItem('alez_b')||'null');if(b)return showBadge(b.m,b.num)}catch{}location.hash='join'};
 render();
 // ===== Firebase config: paste yours from Firebase console → Project settings → Your apps (Web) =====
